@@ -1,0 +1,40 @@
+% Compilacao: latexmk; compilador definido em .latexmkrc.
+\documentclass[12pt,oneside,a4paper,brazil]{abntex2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype,graphicx,booktabs,amsmath}
+\usepackage[alf]{abntex2cite}
+
+\titulo{TITULODOTRABALHO}
+\autor{AUTORDOTRABALHO}
+\local{Cidade}
+\data{\the\year}
+\instituicao{Nome da instituição}
+\tipotrabalho{Relatório acadêmico}
+\preambulo{Trabalho apresentado à instituição como parte dos requisitos
+  da disciplina. Ajuste este texto ao regulamento do seu curso.}
+
+\begin{document}
+\imprimircapa
+\begin{folhaderosto}
+  \folhaderostocontent
+\end{folhaderosto}
+\begin{resumo}
+  Apresente os objetivos, o método, os resultados e as conclusões.
+  \vspace{\onelineskip}
+  \noindent\textbf{Palavras-chave}: pesquisa. metodologia. resultados.
+\end{resumo}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+\textual
+\chapter{Introdução}
+Descreva o contexto e os objetivos. Exemplo: \cite{knuth1984}.
+\chapter{Desenvolvimento}
+Apresente o método e discuta os resultados.
+\chapter{Conclusão}
+Retome os objetivos do trabalho.
+\postextual
+\bibliography{references}
+\end{document}

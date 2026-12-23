@@ -1,0 +1,50 @@
+% Compilacao: latexmk; compilador definido em .latexmkrc.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{locale=DE}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\title{TITULODOTRABALHO}
+\author{AUTORDOTRABALHO}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+  Apresente o problema, o método, os resultados e a conclusão do trabalho.
+\end{abstract}
+\input{sections/01-introducao}
+\section{Método}
+Descreva o procedimento de modo que possa ser reproduzido.
+\begin{equation}\label{eq:media}
+  \overline{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\end{equation}
+\section{Resultados}
+A \cref{eq:media} define a média das observações.
+\begin{table}[htbp]
+  \centering
+  \caption{Exemplo de tabela.}\label{tab:exemplo}
+  \begin{tabular}{lr}
+    \toprule
+    Medida & Valor \\
+    \midrule
+    Amostras & 100 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\section{Conclusão}
+Apresente as principais conclusões e os próximos passos.
+\printbibliography[title={Referências}]
+\end{document}
