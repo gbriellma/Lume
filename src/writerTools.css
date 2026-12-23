@@ -1,0 +1,58 @@
+.gridTools {
+  gap: 3px;
+}
+.gridTools .btn {
+  font-size: 12px;
+}
+.spread td.cellFocus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.insertBlock .row.wrap {
+  gap: 4px;
+}
+.insertBlock .row.wrap .btn {
+  font-size: 12px;
+  padding: 0 8px;
+}
+.insertBlock textarea {
+  font-family: 'JetBrains Mono', monospace;
+}
+.insertList {
+  max-height: 32vh;
+  overflow: auto;
+}
+.insertList:empty:after {
+  content: '∅';
+  color: var(--muted);
+  display: block;
+  text-align: center;
+  padding: 24px;
+}
+.insertList button {
+  padding: 10px;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.insertList .selected,
+.insertList button:hover {
+  background: var(--purple-bg);
+  color: var(--accent);
+}
+.insertList img {
+  width: 75px;
+  height: 46px;
+  object-fit: contain;
+}
+.insertList small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.insertBlock .mathPreview {
+  padding: 10px;
+  background: var(--panel);
+  border-radius: 8px;
+  overflow: auto;
+}
