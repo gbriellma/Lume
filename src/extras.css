@@ -1,0 +1,44 @@
+.editorBody {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.minimap {
+  width: 62px;
+  flex: none;
+  cursor: pointer;
+  max-height: 100%;
+  align-self: flex-start;
+  opacity: 0.8;
+}
+.askSelection.withText {
+  position: absolute;
+  bottom: 16px;
+  right: 17px;
+  box-shadow: var(--shadow);
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  z-index: 6;
+}
+.mobile .minimap {
+  display: none;
+}
+.modal .proof .pdf {
+  min-height: 0;
+}
+body[data-theme='dark'] .compile,
+body[data-theme='dark'] .btn.primary {
+  color: #211439;
+}
+.cm-editor .cm-foldPlaceholder {
+  background: var(--soft);
+  border-color: var(--line);
+  color: var(--accent);
+}
+.cm-editor .cm-search label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+}
