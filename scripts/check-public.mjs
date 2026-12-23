@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 const git = (...args) => execFileSync('git', args, { maxBuffer: 32 * 1024 * 1024 })
 const entries = git('ls-files', '--stage', '-z').toString().split('\0').filter(Boolean)
 const allow =
-  /^(?:(?:src|server|tests|scripts)\/[\w./-]+\.(?:mjs|jsx?|tsx?|css)|templates\/(?:example|artigo|relatorio|ieee|abnt|slides)\/[\w./-]+\.(?:tex|bib)|templates\/example\/figuras\/(?:sinal|espectro)\.png|public\/(?:lume\.svg|lume\.ico|manifest\.webmanifest)|\.github\/workflows\/checks\.yml|\.gitignore|\.gitattributes|README\.md|LICENSE|SECURITY\.md|\.dockerignore|Dockerfile\.tex|package(?:-lock)?\.json|tsconfig\.json|index\.html|(?:Abrir|Parar) Lume\.cmd|(?:start|stop|shortcut)\.ps1)$/
+  /^(?:(?:src|server|tests|scripts)\/[\w./-]+\.(?:mjs|jsx?|tsx?|css)|templates\/(?:example|artigo|relatorio|ieee|abnt|slides)\/[\w./-]+\.(?:tex|bib)|templates\/example\/figuras\/(?:sinal|espectro)\.png|public\/(?:lume\.svg|lume\.ico|manifest\.webmanifest)|\.github\/workflows\/checks\.yml|\.gitignore|\.gitattributes|README\.md|docs\/guide\.pt-BR\.md|docs\/screenshots\/(?:workspace|visual|assistant|figures|displays)\.png|LICENSE|SECURITY\.md|\.dockerignore|Dockerfile\.tex|package(?:-lock)?\.json|tsconfig\.json|index\.html|(?:Abrir|Parar) Lume\.cmd|(?:start|stop|shortcut)\.ps1)$/
 const rules = [
   ['personal directory', /(?:[A-Z]:[\\/]+Users[\\/]+|\/(?:Users|home)\/)[^\s\\/]+[\\/]+/i],
   ['personal email', /[\w.+-]+@(?:gmail|outlook|hotmail|yahoo|protonmail)\.[a-z]+/i],

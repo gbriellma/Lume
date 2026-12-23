@@ -9,6 +9,16 @@
 !/tsconfig.json
 !/index.html
 !/README.md
+!/docs/
+/docs/*
+!/docs/guide.pt-BR.md
+!/docs/screenshots/
+/docs/screenshots/*
+!/docs/screenshots/workspace.png
+!/docs/screenshots/visual.png
+!/docs/screenshots/figures.png
+!/docs/screenshots/assistant.png
+!/docs/screenshots/displays.png
 !/LICENSE
 !/SECURITY.md
 !/Dockerfile.tex
