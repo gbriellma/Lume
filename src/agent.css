@@ -1,0 +1,122 @@
+.accessList {
+  max-height: 210px;
+  overflow: auto;
+}
+.accessList > .row {
+  min-height: 38px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.accessList .row > label:last-child:not(.grow) {
+  font-size: 12px;
+  color: var(--muted);
+}
+.accessList .row:hover {
+  background: var(--panel);
+}
+.modelDetails {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 8px;
+}
+.modelDetails summary {
+  font-weight: 570;
+  cursor: pointer;
+}
+.modelDetails[open] > * {
+  margin-bottom: 10px;
+}
+.modelDetails small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.evidence {
+  padding: 9px 12px;
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.5;
+  display: block;
+  margin: 6px 0;
+  width: 100%;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+.evidence strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.aiControls {
+  gap: 4px;
+  flex: none;
+  padding-bottom: 4px;
+}
+.composer .aiControls .btn.withText {
+  color: var(--accent);
+  padding: 0 6px;
+}
+.actionList {
+  max-height: 38%;
+  overflow: auto;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 -4px 18px #21193b0a;
+}
+.actionList button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 9px;
+  width: 100%;
+  font-size: 12.5px;
+}
+.actionList button small {
+  font-size: 11.5px;
+}
+.assistant .provider {
+  min-height: 0;
+}
+.assistant .modal {
+  font-size: 13px;
+}
+.messages .intro {
+  padding-top: 4px;
+}
+.formatted .todo input[type='checkbox'] {
+  width: 15px;
+}
+.assistant .turn {
+  scroll-margin: 12px;
+}
+.messages .intro .btn {
+  min-height: 33px;
+}
+.provider .btn {
+  min-height: 33px;
+}
+
+.passageResults {
+  max-height: 32vh;
+  overflow: auto;
+}
+.passageResults label {
+  padding: 10px 4px;
+  align-items: start;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+.passageResults label span {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.passageResults label small {
+  display: block;
+  white-space: pre-wrap;
+  font:
+    12px/1.5 'JetBrains Mono',
+    monospace;
+  margin-top: 5px;
+}

@@ -1,0 +1,45 @@
+.quickWand {
+  color: var(--accent);
+  background: var(--purple-bg);
+}
+.inlineWriting {
+  gap: 12px;
+}
+.inlineWriting .excerpt,
+.inlineWriting details pre {
+  max-height: 24vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  padding: 13px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.inlineWriting .excerpt,
+.inlineWriting .diff {
+  font:
+    16px/1.55 Georgia,
+    serif;
+  letter-spacing: normal;
+}
+.inlineWriting summary {
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.inlineWriting .inlineReply {
+  max-height: 22vh;
+  overflow: auto;
+}
+.inlineWriting .inlineReply .formatted > :first-child {
+  margin-top: 0;
+}
+.inlineWriting details p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.inlineWriting .border {
+  font-size: 12px;
+}
