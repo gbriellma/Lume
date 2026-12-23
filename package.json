@@ -6,7 +6,13 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "start": "node server/index.mjs",
-    "check:public": "node scripts/check-public.mjs"
+    "build": "tsc && vite build",
+    "test:ui": "node tests/ui.mjs",
+    "test:data": "node tests/data.mjs",
+    "check:public": "node scripts/check-public.mjs",
+    "test:windows": "node tests/windows.mjs",
+    "test:writing": "node tests/inline.mjs",
+    "test:assistant": "node tests/agent-ui.mjs"
   },
   "keywords": [],
   "license": "UNLICENSED",
