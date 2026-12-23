@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Lume - editor LaTeX local",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "check:public": "node scripts/check-public.mjs"
   },
   "keywords": [],
