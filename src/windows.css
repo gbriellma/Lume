@@ -1,0 +1,258 @@
+.dockSlot {
+  display: contents;
+}
+.lumeWindow {
+  margin: 0;
+}
+.windowRoot {
+  height: 100dvh;
+  background: var(--base);
+  overflow: hidden;
+}
+.windowTop {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  background: var(--panel);
+  order: -1;
+}
+.windowTop > svg {
+  color: var(--accent);
+}
+.windowTop > .truncate {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.windowTop > .btn {
+  height: 29px;
+}
+.windowTop > .withText {
+  color: var(--accent);
+}
+.windowRoot .assistant,
+.windowRoot .assistant.expanded {
+  width: 100%;
+  flex: 1;
+  position: static;
+  border: none;
+  box-shadow: none;
+  font-size: 14px;
+}
+.windowRoot .assistant > .bar > strong,
+.windowRoot .assistant > .bar > svg,
+.windowRoot .assistant .bar > .desktop {
+  display: none;
+}
+.windowRoot .assistant > .bar {
+  height: 36px;
+  min-height: 36px;
+  background: var(--base);
+}
+.windowRoot .assistant .messages {
+  padding: 12px clamp(14px, 4vw, 80px);
+}
+.windowRoot .right {
+  min-height: 0;
+}
+.windowRoot .writerTools {
+  height: 44px;
+}
+.windowRoot .writerTools .btn {
+  flex-shrink: 0;
+}
+.windowRoot .writerTools select {
+  width: 110px;
+}
+.screenHero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--purple-bg);
+  border: 1px solid var(--soft);
+  border-radius: 12px;
+  padding: 16px;
+}
+.screenHero b {
+  font-size: 15px;
+}
+.screenHero p {
+  margin: 5px 0 0;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.screenSketch {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+}
+.screenSketch div {
+  height: 44px;
+  width: 56px;
+  border-radius: 5px;
+  border: 2px solid var(--accent);
+  background: linear-gradient(90deg, var(--soft) 25%, var(--base) 25%);
+}
+.screenSketch div:first-child {
+  width: 33px;
+  height: 49px;
+}
+.screenSketch div:last-child {
+  width: 35px;
+  height: 38px;
+}
+.screenSettings {
+  gap: 11px;
+}
+.screenSettings .row select {
+  width: auto;
+  max-width: 44%;
+}
+.screenChoices {
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  border-radius: 11px;
+}
+.screenChoices > .row {
+  padding: 10px 0;
+  gap: 11px;
+}
+.screenChoices > .row + .row {
+  border-top: 1px solid var(--line);
+}
+.screenChoices small,
+.layoutSaved small,
+.deskRow small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.windowIcon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: var(--purple-bg);
+  border-radius: 8px;
+  color: var(--accent);
+}
+.screenChoices .withText {
+  min-width: 98px;
+  justify-content: center;
+}
+.layoutSaved {
+  padding: 7px 10px;
+  background: var(--panel);
+  border-radius: 7px;
+}
+.layoutSaved button {
+  text-align: left;
+}
+.shelf {
+  flex: 1;
+}
+.shelf > .pdf {
+  flex: 1;
+  min-height: 0;
+}
+.shelf > .bar {
+  padding: 8px 14px;
+  min-height: 52px;
+}
+.deskScroll {
+  overflow: auto;
+  flex: 1;
+  padding: 18px;
+}
+.deskRow {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  width: 100%;
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+button.deskRow:hover {
+  color: var(--accent);
+}
+.deskScroll pre.log {
+  max-height: none;
+  margin: 12px 0;
+}
+.mediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.mediaGrid button {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px;
+  align-items: center;
+  color: var(--ink);
+  min-width: 0;
+  background: var(--panel);
+}
+.mediaGrid button:hover {
+  border-color: var(--accent);
+}
+.mediaGrid img {
+  height: 96px;
+  width: 100%;
+  object-fit: contain;
+}
+.mediaGrid svg {
+  margin: auto;
+  color: #df5865;
+}
+.mediaGrid span {
+  width: 100%;
+  font-size: 12px;
+}
+.shelfImage {
+  flex: 1;
+  overflow: auto;
+  background: var(--paper);
+}
+.shelfImage img {
+  display: block;
+  margin: auto;
+}
+.windowBadge {
+  font-size: 11px;
+  background: var(--accent);
+  color: var(--base);
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+@media (max-width: 650px) {
+  .screenSketch,
+  .screenChoices small {
+    display: none;
+  }
+  .screenChoices .withText {
+    min-width: 0;
+  }
+}
+
+.snapControls {
+  gap: 1px;
+  border: 1px solid var(--line);
+  padding: 2px;
+  border-radius: 8px;
+}
+.snapControls .btn {
+  height: 24px;
+  width: 26px;
+  color: var(--muted);
+}
+@media (max-width: 550px) {
+  .snapControls {
+    display: none;
+  }
+}
