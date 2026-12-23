@@ -194,7 +194,7 @@ Os testes usam pastas temporárias próprias e o Chromium do Playwright. O teste
 
 ## Preparação do repositório
 
-O Git deve ser iniciado na pasta do aplicativo. Não use o diretório dos seus manuscritos como raiz do repositório. O arquivo .gitignore exclui projetos, configurações locais, versões, dependências, saídas e logs. Revise os arquivos no índice com **git diff --cached --stat**, **git diff --cached** e **npm run check:public**. A integração contínua repete a verificação dos arquivos versionados, constrói a interface e executa testes sem serviços externos de IA. O teste de integração real de IA exige habilitação explícita e usa uma frase de exemplo. O pacote é privado e não define licença de redistribuição.
+O Git deve ser iniciado na pasta do aplicativo. Não use o diretório dos seus manuscritos como raiz do repositório. O arquivo .gitignore exclui projetos, configurações locais, versões, dependências, saídas e logs. Revise os arquivos no índice com **git diff --cached --stat**, **git diff --cached** e **npm run check:public**. A integração contínua repete a verificação dos arquivos versionados, constrói a interface e executa testes sem serviços externos de IA. O teste de integração real de IA exige habilitação explícita e usa uma frase de exemplo. O código do Lume é distribuído sob a [licença MIT](LICENSE). As dependências preservam suas próprias licenças.
 
 ## Escopo atual
 

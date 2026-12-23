@@ -15,7 +15,7 @@
     "test:assistant": "node tests/agent-ui.mjs"
   },
   "keywords": [],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.2",

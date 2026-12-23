@@ -9,6 +9,7 @@
 !/tsconfig.json
 !/index.html
 !/README.md
+!/LICENSE
 !/SECURITY.md
 !/Dockerfile.tex
 !/.dockerignore
