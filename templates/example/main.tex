@@ -1,0 +1,52 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath, graphicx, booktabs}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern, microtype}
+
+\title{Análise Espectral de Sinais\\
+       Bidimensionais}
+\author{Autor de exemplo}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Investigamos a distribuição de energia de
+sinais bidimensionais por meio da transformada
+de Fourier. Um modelo gaussiano modulado
+ilustra a relação entre frequência espacial
+e orientação no domínio espectral.
+\end{abstract}
+
+\section{Introdução}
+A análise espectral permite decompor um sinal
+em componentes de diferentes frequências.
+Em imagens digitais, essa representação revela
+padrões de textura, bordas e estruturas
+periódicas que são difíceis de identificar
+no domínio espacial.
+
+% Representação do espectro
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]
+    {figuras/espectro.png}
+  \caption{Distribuição de energia no domínio da frequência.}
+  \label{fig:espectro}
+\end{figure}
+
+A Figura~\ref{fig:espectro} mostra dois máximos
+simétricos em torno da origem. A direção do
+eixo que une os picos indica a orientação
+da frequência dominante.
+
+\input{secoes/metodologia}
+\input{secoes/resultados}
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

@@ -1,0 +1,32 @@
+\newpage
+\section{Metodologia}
+\subsection{Modelo do sinal}
+Considere uma grade quadrada de coordenadas $(x,y)$ e um envelope
+gaussiano com desvio padrão $\sigma$. Multiplicamos o envelope por
+uma onda plana para controlar a direção das oscilações.
+\begin{equation}
+ s(x,y) = e^{-\frac{x^2+y^2}{2\sigma^2}}
+ \cos\big(2\pi(f_x x + f_y y)\big).
+ \label{eq:modelo}
+\end{equation}
+O par $(f_x,f_y)$ determina a frequência espacial. Aumentar
+$\sigma$ amplia a região ocupada pela onda e estreita os picos
+da transformada. A análise segue a propriedade de modulação
+da transformada de Fourier~\cite{goodman}.
+
+\subsection{Transformada discreta}
+Em uma imagem de $M$ linhas e $N$ colunas, usamos a expressão
+\begin{equation}
+ F(u,v) = \sum_{x=0}^{M-1}\sum_{y=0}^{N-1}
+ s(x,y)\,e^{-2\pi i(ux/M+vy/N)}.
+\end{equation}
+Para visualizar o resultado, deslocamos a origem para o centro
+da matriz. A energia relativa corresponde ao módulo ao quadrado
+dividido pelo maior valor observado.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.67\linewidth]{figuras/sinal.png}
+\caption{Sinal modulado no domínio espacial.}
+\label{fig:sinal}
+\end{figure}
