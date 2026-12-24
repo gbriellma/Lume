@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
-import { Search, X } from 'lucide-react'
-import { Btn } from './shared'
-import { passages } from './passages.mjs'
+import { useState } from 'react'
+import { Search } from 'lucide-react'
+import { Btn } from '../shared/controls'
+import { passages } from '../../shared/passages.mjs'
 export function PassagePicker({ a, draft, set }: any) {
   const [query, ask] = useState(''),
     [hits, show] = useState<any[]>([]),

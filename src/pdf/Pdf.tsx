@@ -1,38 +1,32 @@
-import React, { useState, useRef, useEffect, useLayoutEffect } from 'react'
-import * as pdf from 'pdfjs-dist'
-import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import { Btn, usePref, Modal } from './shared'
-import { Compare } from './Compare'
-import { createPortal } from 'react-dom'
-import { FileDiff } from 'lucide-react'
 import {
+  FileDiff,
   PanelLeft,
   ChevronLeft,
   ChevronRight,
   Minus,
   Plus,
   Maximize,
-  Minimize,
   Download,
   Ellipsis,
-  ArrowUpRight,
   Search,
   RotateCw,
   BookOpen,
   Printer,
-  FileText,
   Bookmark,
   BookmarkCheck,
   MessageSquare,
   Columns2,
   X,
-  Scan,
-  PanelTop,
-  ChevronDown,
   ExternalLink,
-  ZoomIn,
   LoaderCircle,
 } from 'lucide-react'
+import { useState, useRef, useEffect, useLayoutEffect } from 'react'
+import * as pdf from 'pdfjs-dist'
+import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { Btn, Modal } from '../shared/controls'
+import { usePref } from '../shared/usePref'
+import { Compare } from './Compare'
+import { createPortal } from 'react-dom'
 pdf.GlobalWorkerOptions.workerSrc = worker
 function Sheet({ doc, num, width, rotation, thumb = false, query, onHit, point, notes, click, base }: any) {
   const host = useRef<HTMLDivElement>(null),
@@ -132,7 +126,7 @@ function Sheet({ doc, num, width, rotation, thumb = false, query, onHit, point, 
   )
 }
 export function Pdf({ a, src, embedded = false }: any) {
-  const { t, p, main } = a
+  const { t, main } = a
   const [doc, setDoc] = useState<any>(),
     [error, fail] = useState(''),
     [page, setPage] = useState(1),

@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState, useRef } from 'react'
+import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import {
   AppWindow,
@@ -13,21 +13,17 @@ import {
   Maximize,
   Play,
   Minimize2,
-  Columns2,
-  ChevronRight,
-  Check,
   Trash2,
   Save,
   Plus,
-  BookOpen,
-  Image as Photo,
   PanelLeft,
   PanelRight,
-  PanelsTopLeft,
 } from 'lucide-react'
-import { Btn, usePref, leaf, Modal } from './shared'
-import { Writer } from './Writer'
-import { Pdf } from './Pdf'
+import { Btn } from '../shared/controls'
+import { usePref } from '../shared/usePref'
+import { leaf } from '../shared/files'
+import { Writer } from '../editor/Writer'
+import { Pdf } from '../pdf/Pdf'
 import './windows.css'
 
 const spec = (t) => ({

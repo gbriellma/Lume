@@ -1,21 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import katex from 'katex'
-import { Btn, leaf, parent, readData } from './shared'
-import {
-  Check,
-  Copy,
-  Plus,
-  Upload,
-  Minus,
-  Search,
-  BookOpen,
-  ArrowDownToLine,
-  ImagePlus,
-  Sparkles,
-} from 'lucide-react'
+import { Btn } from '../shared/controls'
+import { leaf, parent } from '../shared/files'
+import { Copy, Plus, Upload, Minus, Search, BookOpen } from 'lucide-react'
 const escapeTex = (s: string) => s.replace(/([%&#_$])/g, '\\$1')
 export function Generator({ a, close }: any) {
-  const { t, dialog, main, active, imgs, src } = a
+  const { t, dialog, main, imgs, src } = a
   const math = dialog === 'math',
     figure = dialog === 'figure',
     chart = dialog === 'chart'

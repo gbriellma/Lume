@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import exifr from 'exifr'
 import UTIF from 'utif'
-import { Btn, bytes, leaf, readData } from './shared'
+import { Btn } from '../shared/controls'
+import { bytes, readData } from '../shared/files'
 import {
   Plus,
   Minus,
@@ -9,15 +10,10 @@ import {
   ImagePlus,
   SlidersHorizontal,
   Maximize,
-  Scan,
   Save,
-  Trash2,
   Undo2,
   ArrowUpRight,
   Square,
-  ChevronDown,
-  Sparkles,
-  Download,
 } from 'lucide-react'
 export function ImageView({ a }: any) {
   const { active, src, files, t, imgs, toast } = a

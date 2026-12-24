@@ -1,11 +1,10 @@
-import React, { useState, useRef } from 'react'
-import { Modal, Btn, leaf } from './shared'
+import { useState, useRef } from 'react'
+import { Modal, Btn } from '../shared/controls'
+import { leaf } from '../shared/files'
 import {
   Check,
   Plus,
   Minus,
-  ChevronUp,
-  ChevronDown,
   ArrowUpDown,
   Highlighter,
   AlignLeft,
@@ -20,7 +19,7 @@ import {
   Braces,
 } from 'lucide-react'
 import { escapeText } from './latexDocument'
-import { relative } from './roots'
+import { relative } from '../shared/roots'
 import katex from 'katex'
 import './writerTools.css'
 

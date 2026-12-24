@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getDocument } from 'pdfjs-dist'
-import { Btn } from './shared'
+import { Btn } from '../shared/controls'
 import { ChevronLeft, ChevronRight, Plus, Minus } from 'lucide-react'
 import './compare.css'
 

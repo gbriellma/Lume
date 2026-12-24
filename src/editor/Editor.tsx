@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { basicSetup } from 'codemirror'
 import { EditorState, Prec } from '@codemirror/state'
 import { EditorView, keymap, hoverTooltip, Decoration, ViewPlugin, WidgetType } from '@codemirror/view'
@@ -24,7 +24,7 @@ import { octave } from '@codemirror/legacy-modes/mode/octave'
 import { r } from '@codemirror/legacy-modes/mode/r'
 import { yaml } from '@codemirror/legacy-modes/mode/yaml'
 import katex from 'katex'
-import { Btn } from './shared'
+import { Btn } from '../shared/controls'
 import {
   Bold,
   Italic,
@@ -442,7 +442,7 @@ function MapView({ a }: any) {
     />
   )
 }
-import { InlineAI } from './InlineAI'
+import { InlineAI } from '../assistant/InlineAI'
 export function Toolbar({ a }: any) {
   const { t, visual, setVisual, wrap, modal } = a
   return (

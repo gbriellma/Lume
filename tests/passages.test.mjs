@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { passages } from '../src/passages.mjs'
+import { passages } from '../shared/passages.mjs'
 import { proposals } from '../server/suggestions.mjs'
 test('Rank local sections, preserve source lines and exclude unrelated files', () => {
   const texts = {

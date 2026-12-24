@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react'
-import { Btn, leaf, parent } from './shared'
+import { useMemo, useState } from 'react'
+import { Btn } from '../shared/controls'
+import { leaf, parent } from '../shared/files'
 import { Plus, Copy, Table2, ChartNoAxesCombined, Sigma } from 'lucide-react'
 function table(s: string, sep: string) {
   const rows: string[][] = []

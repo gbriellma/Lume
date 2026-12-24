@@ -1,4 +1,5 @@
-import { leaf, parent, texFiles } from './shared'
+import { leaf, parent } from './files'
+import { texFiles } from './analysis'
 export function roots(texts: Record<string, string>) {
   return texFiles(texts)
     .filter(([, s]) => /^\s*\\documentclass\b/m.test(s))

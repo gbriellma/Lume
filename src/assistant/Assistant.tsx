@@ -1,47 +1,34 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { Btn, leaf, usePref, isImg, parent, Modal, url } from './shared'
 import {
   Sparkles,
   X,
   Settings2,
   ArrowUp,
   Square,
-  Check,
   ChevronDown,
   Undo2,
   ClipboardCheck,
   FileText,
-  History,
   Paperclip,
-  ShieldCheck,
   Copy,
   RefreshCw,
   Trash2,
+  FolderOpen,
+  Eye,
+  Maximize2,
+  Minimize2,
+  ExternalLink,
 } from 'lucide-react'
+import React, { useState, useEffect, useRef } from 'react'
+import { Btn, Modal } from '../shared/controls'
+import { leaf, isImg } from '../shared/files'
+import { usePref } from '../shared/usePref'
+import { url } from '../shared/api'
 import { ContextPanel, scopes, tasks, filesFor, emptyContext, actions } from './context'
-import { BookMarked, FolderOpen, ListChecks, Eye, Plus, ArrowRight, ShieldCheck as Guard } from 'lucide-react'
 import { Answer } from './Answer'
-import { Maximize2, Minimize2 } from 'lucide-react'
-import { ExternalLink } from 'lucide-react'
-import { Pdf } from './Pdf'
-import { Compare } from './Compare'
+import { Pdf } from '../pdf/Pdf'
+import { Compare } from '../pdf/Compare'
 import './agent.css'
-import { diffWordsWithSpace } from 'diff'
-export function Diff({ before, after }: any) {
-  return (
-    <div className="diff">
-      {diffWordsWithSpace(before, after).map((s, i) =>
-        s.added ? (
-          <ins key={i}>{s.value}</ins>
-        ) : s.removed ? (
-          <del key={i}>{s.value}</del>
-        ) : (
-          <span key={i}>{s.value}</span>
-        ),
-      )}
-    </div>
-  )
-}
+import { Diff } from '../shared/Diff'
 const defaults = { Codex: '', OpenAI: '', Ollama: '', Claude: '', DeepSeek: '', OpenRouter: '', Gemini: '' }
 export function Assistant({ a, visible }: any) {
   const { p, active, main, texts, env, t, post, toast, chat, modal, hint } = a
@@ -88,7 +75,7 @@ export function Assistant({ a, visible }: any) {
   const available = visible ? filesFor(a, scope, opt, selection) : {}
   const options = actions(t)
   function prepare(idx) {
-    const [id, label, prompt] = options[idx]
+    const [id, , prompt] = options[idx]
     setTask(id)
     write(prompt)
     showMenu(false)

@@ -1,4 +1,3 @@
-import React, { useState, useRef, useEffect } from 'react'
 import {
   Star,
   Plus,
@@ -12,45 +11,34 @@ import {
   Sigma,
   Settings,
   Files,
-  Check,
   Play,
-  Square,
   History,
   Columns2,
   Focus,
   Search,
-  ArrowRight,
-  ChevronRight,
   Sparkles,
   FolderOpen,
   ClipboardCheck,
   Terminal,
-  Globe,
-  Keyboard,
   AlignLeft,
   SquarePen,
   RefreshCw,
   Sun,
   Moon,
-  PanelLeft,
-  PanelRight,
   ChartNoAxesCombined,
   FileText,
-  Undo2,
-  GitCompare,
-  HardDrive,
-  Command,
-  FileStack,
-  CheckSquare,
-  FileDown,
-  ChevronDown,
+  Monitor,
 } from 'lucide-react'
-import { Btn, Modal, readData, api, url, leaf, texFiles, usePref } from './shared'
+import { useState, useEffect } from 'react'
+import { Btn, Modal } from '../shared/controls'
+import { readData, leaf } from '../shared/files'
+import { url } from '../shared/api'
+import { texFiles } from '../shared/analysis'
+import { usePref } from '../shared/usePref'
 import { DisplaySettings } from './Windows'
-import { Monitor } from 'lucide-react'
-import { Diff } from './Assistant'
-import { DataLink } from './Data'
-import { Generator, Bibliography } from './Generators'
+import { Diff } from '../shared/Diff'
+import { DataLink } from '../library/Data'
+import { Generator, Bibliography } from '../library/Generators'
 export function Dialogs({ a }: any) {
   const { t, p, post, dialog, modal, env, main, active, texts, logs, issues, go, flush, toast } = a,
     close = () => modal('')
@@ -74,8 +62,7 @@ export function Dialogs({ a }: any) {
     [todos, tasks] = usePref<any[]>(p + '.tasks', []),
     [limit, goal] = usePref(p + '.pages', 8),
     [file, show] = useState(''),
-    [tab, switchTab] = useState('general'),
-    [prompt, ask] = useState('')
+    [tab, switchTab] = useState('general')
   const [disk, setDisk] = useState<any>()
   useEffect(() => {
     if (dialog === 'drafts')
@@ -837,7 +824,7 @@ export function Dialogs({ a }: any) {
                     o.text,
                   )}
                   <span className="grow" />
-                  <Btn icon={Trash2} onClick={() => tasks(todos.filter((x, k) => k !== i))} />
+                  <Btn icon={Trash2} onClick={() => tasks(todos.filter((_, k) => k !== i))} />
                 </div>
               ))}
             </div>

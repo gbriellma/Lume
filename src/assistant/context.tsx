@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
-import { Btn, Modal, leaf, isPdf } from './shared'
-import { Plus, Trash2, ArrowRight, FileText, ShieldCheck, ChevronDown, Check } from 'lucide-react'
+import { useState } from 'react'
+import { Btn, Modal } from '../shared/controls'
+import { leaf, isPdf } from '../shared/files'
+import { Plus, Trash2, Check } from 'lucide-react'
 import * as pdf from 'pdfjs-dist'
 import { PassagePicker } from './PassagePicker'
-import { dependencies } from './roots'
+import { dependencies } from '../shared/roots'
 
 export const scopes = (t) => ({
   file: t('Arquivo ativo', 'Active file'),
@@ -154,7 +155,7 @@ export function filesFor(a, scope, options, selection) {
   )
 }
 export function ContextPanel({ a, scope, scopeTo, opt, change, close, selection, mode }: any) {
-  const { t, texts, main } = a
+  const { t, main } = a
   const [file, name] = useState(''),
     [loading, busy] = useState(false),
     [filter, search] = useState(''),

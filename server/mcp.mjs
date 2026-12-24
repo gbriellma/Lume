@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { project, scan, check } from './files.mjs'
-import { passages } from '../src/passages.mjs'
+import { passages } from '../shared/passages.mjs'
 import { builds } from './compiler.mjs'
 const name = process.argv[2],
   dir = project(name)

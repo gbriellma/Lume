@@ -24,6 +24,9 @@
 !/Dockerfile.tex
 !/.dockerignore
 !/src/
+!/shared/
+/shared/*
+!/shared/passages.mjs
 !/public/
 !/templates/
 !/tests/
