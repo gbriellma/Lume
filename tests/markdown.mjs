@@ -1,10 +1,7 @@
+import { testURL, launchBrowser } from './environment.mjs'
 import fs from 'node:fs'
-import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const page = await b.newPage({ viewport: { width: 1366, height: 820 } })
 const faults = []
 page.on('pageerror', (e) => faults.push(e.message))
@@ -22,7 +19,7 @@ try {
       ),
     value,
   )
-  await page.goto(process.env.LUME_TEST_URL || 'http://127.0.0.1:4377')
+  await page.goto(testURL)
   await page.locator('.aiToggle').click()
   const el = page.locator('.formatted')
   await el.first().waitFor({ timeout: 15000 })

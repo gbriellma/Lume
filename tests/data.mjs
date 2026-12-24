@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import { project, create, mutate, scan, root, store } from '../server/files.mjs'
 import { paths } from '../server/compiler.mjs'
 import { randomUUID } from 'node:crypto'
@@ -6,10 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 const p = 'Teste Dados ' + randomUUID()
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const page = await b.newPage()
 const data = 'x,y\n0,1\n1,2\n2,3\n'
 try {
@@ -18,7 +15,7 @@ try {
   await page.addInitScript((n) => localStorage.setItem('lume.project', JSON.stringify(n)), p)
   page.on('pageerror', (e) => console.error(e.message))
   page.on('dialog', (d) => d.accept())
-  await page.goto('http://127.0.0.1:4377/', { waitUntil: 'domcontentloaded', timeout: 90000 })
+  await page.goto(testURL, { waitUntil: 'domcontentloaded', timeout: 90000 })
   await page.locator('.cm-content').waitFor()
   for (const choice of ['Tabela', 'Variável', 'Gráfico']) {
     await page.locator('.node[title="resultado.csv"]').click()
@@ -35,7 +32,7 @@ try {
     s.includes('\\pgfplotstabletypeset') && s.includes('\\pgfplotstablegetelem') && s.includes('\\addplot'),
   )
   const run = async () => {
-    const r = await fetch('http://127.0.0.1:4377/api/compile', {
+    const r = await fetch(testURL + '/api/compile', {
       method: 'POST',
       headers: { 'X-Lume': '1', 'Content-Type': 'application/json' },
       body: JSON.stringify({ p, main: 'main.tex' }),

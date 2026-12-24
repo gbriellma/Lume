@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
@@ -7,10 +7,7 @@ import { root, store, project, create, scan, sample } from '../server/files.mjs'
 import { paths } from '../server/compiler.mjs'
 import { proposals } from '../server/suggestions.mjs'
 const p = 'Teste Agente ' + randomUUID()
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const page = await b.newPage({ viewport: { width: 1440, height: 900 } })
 const errors = []
 page.on('pageerror', (e) => {
@@ -32,7 +29,7 @@ try {
   if (fs.existsSync(pdf)) fs.copyFileSync(pdf, path.join(project(p), 'article.pdf'))
   const start = source()
   await page.addInitScript((p) => localStorage.setItem('lume.project', JSON.stringify(p)), p)
-  await page.goto(process.env.LUME_TEST_URL || 'http://127.0.0.1:4377')
+  await page.goto(testURL)
   await page.locator('.cm-content').waitFor()
   await title('Assistente IA')
   await title('Ações de IA')

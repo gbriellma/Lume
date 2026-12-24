@@ -1,14 +1,11 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import { create, project, store, sample, scan, root } from '../server/files.mjs'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 const p = 'Teste Telas ' + randomUUID()
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const context = await b.newContext({ viewport: { width: 1440, height: 910 } })
 const faults = []
 context.on('page', (page) => {
@@ -45,7 +42,7 @@ try {
   await main.addInitScript((p) => {
     if (location.protocol !== 'about:') localStorage.setItem('lume.project', JSON.stringify(p))
   }, p)
-  await main.goto(process.env.LUME_TEST_URL || 'http://127.0.0.1:4377')
+  await main.goto(testURL)
   await main.locator('.cm-content').waitFor()
   await title('Telas e janelas')
   await snap(main, 'telas')

@@ -1,14 +1,11 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { root, store, project, create, scan, sample } from '../server/files.mjs'
 import { randomUUID } from 'node:crypto'
 const p = 'Teste Visual ' + randomUUID()
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const page = await b.newPage({ viewport: { width: 1460, height: 920 } })
 const errors = []
 page.on('pageerror', (e) => {
@@ -57,7 +54,7 @@ try {
   fs.copyFileSync(path.join(project(sample), 'figuras/espectro.png'), path.join(project(p), 'plot.png'))
   fs.writeFileSync(path.join(project(p), 'main.tex'), s)
   await page.addInitScript((p) => localStorage.setItem('lume.project', JSON.stringify(p)), p)
-  await page.goto(process.env.LUME_TEST_URL || 'http://127.0.0.1:4377')
+  await page.goto(testURL)
   await text('Visual')
   await page.locator('.metaHead').click()
   await page.locator('.modal textarea').first().fill('New title')

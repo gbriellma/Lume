@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import { create, project, store, root, scan } from '../server/files.mjs'
 import { proposals } from '../server/suggestions.mjs'
 import fs from 'node:fs'
@@ -6,10 +6,7 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 const p = 'Teste Revisao ' + randomUUID()
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const browser = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const browser = await launchBrowser()
 const page = await browser.newPage({ viewport: { width: 1390, height: 880 } })
 const errors = []
 page.on('pageerror', (e) => {
@@ -31,7 +28,7 @@ try {
     '\\documentclass{article}\n\\begin{document}\n\\section{Teste}\nFrase boa.\n\nOutra linha.\n\\end{document}\n'
   fs.writeFileSync(path.join(project(p), 'main.tex'), input)
   await page.addInitScript((p) => localStorage.setItem('lume.project', JSON.stringify(p)), p)
-  await page.goto(process.env.LUME_TEST_URL || 'http://127.0.0.1:4377')
+  await page.goto(testURL)
   await text('Visual')
   await page.locator('.writeLine').filter({ hasText: 'Frase boa.' }).click()
   await key('Home')

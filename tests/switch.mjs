@@ -1,19 +1,15 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import { project, create, store, root } from '../server/files.mjs'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 const p = 'Teste Raiz ' + randomUUID()
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const page = await b.newPage({ viewport: { width: 1366, height: 820 } })
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 const folder = project(p)
-const base = process.env.LUME_TEST_URL || 'http://127.0.0.1:4377'
 const doc = (n) => '\\documentclass{article}\n\\begin{document}\n' + n + '\n\\end{document}\n'
 async function compile(expected, word) {
   const response = page.waitForResponse((r) => r.url().endsWith('/api/compile'), { timeout: 120000 })
@@ -31,7 +27,7 @@ try {
   fs.writeFileSync(path.join(folder, 'sec.tex'), 'Fragment\n')
   fs.writeFileSync(path.join(folder, 'part.tex'), '% !TeX root = main.tex\n')
   await page.addInitScript((x) => localStorage.setItem('lume.project', JSON.stringify(x)), p)
-  await page.goto(base)
+  await page.goto(testURL)
   await page.locator('.cm-content').waitFor()
   await compile('main.tex', 'Alpha')
   const open = (n) => page.locator('.node[title="' + n + '"]').click()

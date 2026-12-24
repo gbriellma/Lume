@@ -1,13 +1,10 @@
-import { chromium } from 'playwright'
+import { testURL, launchBrowser } from './environment.mjs'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { root, store, project, sample, scan, create } from '../server/files.mjs'
-const exe =
-  process.env.LOCALAPPDATA +
-  '/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe'
-const b = await chromium.launch(fs.existsSync(exe) ? { executablePath: exe } : {})
+const b = await launchBrowser()
 const page = await b.newPage({ viewport: { width: 1390, height: 850 } })
 const faults = []
 page.on('pageerror', (e) => {
@@ -28,7 +25,7 @@ const text = async (s) => page.getByText(s, { exact: true }).first().click({ tim
 const snap = (n) => page.screenshot({ path: 'work/' + n + '.png' })
 const wait = (ms) => page.waitForTimeout(ms)
 try {
-  await page.goto(process.env.LUME_TEST_URL || 'http://127.0.0.1:4377/', {
+  await page.goto(testURL, {
     waitUntil: 'domcontentloaded',
     timeout: 90000,
   })
