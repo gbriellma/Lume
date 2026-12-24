@@ -6,13 +6,7 @@ Editor LaTeX local com código, edição visual, PDF sincronizado e ferramentas 
 
 Use Node.js 22.12 ou superior com npm. Para compilar, instale uma distribuição TeX com latexmk, pdfLaTeX e SyncTeX disponíveis no PATH. XeLaTeX, LuaLaTeX, Tectonic, Biber, ChkTeX, latexindent, Ghostscript, Codex CLI e Docker são opcionais conforme o fluxo. A primeira instalação precisa de internet para obter os pacotes.
 
-No Windows, execute **Abrir Lume.cmd** na pasta do aplicativo. Para instalar o atalho com ícone na Área de Trabalho, execute uma vez na pasta do Lume em PowerShell.
-
-~~~powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\shortcut.ps1
-~~~
-
-No macOS, Linux ou Windows, também é possível iniciar pelo terminal.
+No Windows, macOS ou Linux, execute os comandos na pasta do Lume.
 
 ~~~sh
 npm ci
@@ -33,11 +27,11 @@ O diretório **templates/** reúne exemplos para artigo, ABNT, IEEE, relatório,
 
 ## Comece aqui
 
-1. Abra **Abrir Lume.cmd** na pasta do aplicativo. O inicializador verifica o servidor local, inicia uma instância se preciso e abre o navegador.
+1. Com o servidor em execução, abra [o Lume](http://127.0.0.1:4377/) no navegador. Nas próximas sessões, basta executar `npm start` na pasta do aplicativo.
 2. O exemplo **Análise espectral** é editável. Seus gráficos são ilustrações matemáticas. O autor e o texto são exemplos. Clique no nome do projeto para abrir outra pasta, criar um projeto a partir dos modelos locais, favoritar, duplicar ou importar ZIP.
 3. Em **Automático • seguir a aba**, abra um arquivo com `\documentclass` e pressione **Ctrl + Enter**. No rodapé, **Auto** indica qual .tex vai gerar o PDF. Para sempre compilar uma raiz específica, use a seta ao lado de **Compilar** e escolha um arquivo. O rodapé muda para **Fixo**.
 4. Os textos são salvos automaticamente. Para experimentar sem alterar os arquivos originais, duplique o projeto antes de editar. O histórico permite criar checkpoints, comparar versões de texto e restaurar arquivos. A lixeira fica no mesmo painel.
-5. Para encerrar o serviço, aguarde o indicador **Salvo**, feche a página e use **Parar Lume.cmd**. Fechar a aba mantém o serviço ativo.
+5. Para encerrar o serviço, aguarde o indicador **Salvo**, feche a página e pressione **Ctrl + C** no terminal do servidor. Fechar a aba mantém o serviço ativo.
 
 ## Trabalho com várias telas
 

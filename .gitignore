@@ -23,11 +23,6 @@
 !/SECURITY.md
 !/Dockerfile.tex
 !/.dockerignore
-!/start.ps1
-!/stop.ps1
-!/shortcut.ps1
-!/Abrir Lume.cmd
-!/Parar Lume.cmd
 !/src/
 !/public/
 !/templates/

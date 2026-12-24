@@ -30,11 +30,7 @@ npm start
 
 Open [127.0.0.1:4377](http://127.0.0.1:4377/) and try the included **Análise espectral** project. Press **Ctrl + Enter** to compile. By default, opening a different file with its own `\documentclass` changes the build target. Use the arrow beside **Compile** to pin a root file.
 
-**On Windows**, you can also double-click **Abrir Lume.cmd** to start the server and open the browser. Use **Parar Lume.cmd** to stop it. To install a desktop shortcut, run this once from the Lume folder.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\shortcut.ps1
-```
+After the initial build, run `npm start` to reopen Lume. Press **Ctrl + C** in the terminal to stop the server.
 
 ## Workspace tour
 
