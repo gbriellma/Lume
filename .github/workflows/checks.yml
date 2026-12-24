@@ -18,3 +18,18 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --test tests/agent.test.mjs tests/passages.test.mjs
+      - name: Assemble the runtime from tracked files
+        run: |
+          mkdir runtime
+          git archive HEAD server shared templates package.json package-lock.json LICENSE SECURITY.md Dockerfile.tex .dockerignore | tar -x -C runtime
+          cp -R dist runtime/
+          cd runtime
+          npm pkg delete scripts devDependencies overrides
+          npm pkg set "scripts.start=node server/index.mjs"
+          npm install --package-lock-only --ignore-scripts --offline --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lume-runtime
+          path: runtime/
+          include-hidden-files: true
+          if-no-files-found: error

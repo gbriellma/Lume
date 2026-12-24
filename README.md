@@ -20,6 +20,19 @@ Lume runs on your computer. Each project is a folder you can open in another edi
 
 Install **Node.js 22.12 or later** with npm. For PDF builds, install a TeX distribution such as TeX Live and make sure `latexmk`, `pdflatex` and `synctex` are on your PATH.
 
+### Run the prebuilt app
+
+Open a successful [main branch build](https://github.com/gbriellma/Lume/actions/workflows/checks.yml?query=branch%3Amain) while signed in to GitHub. Download **Lume-runtime** under **Artifacts**, unzip it and run these commands in the folder containing `package.json`.
+
+```sh
+npm ci
+npm start
+```
+
+This package includes the compiled interface, local server and templates. The test suite, source editor components, screenshots and build tools stay in the development repository.
+
+### Build from source
+
 ```sh
 git clone https://github.com/gbriellma/Lume.git
 cd Lume

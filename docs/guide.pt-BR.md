@@ -6,7 +6,9 @@ Editor LaTeX local com código, edição visual, PDF sincronizado e ferramentas 
 
 Use Node.js 22.12 ou superior com npm. Para compilar, instale uma distribuição TeX com latexmk, pdfLaTeX e SyncTeX disponíveis no PATH. XeLaTeX, LuaLaTeX, Tectonic, Biber, ChkTeX, latexindent, Ghostscript, Codex CLI e Docker são opcionais conforme o fluxo. A primeira instalação precisa de internet para obter os pacotes.
 
-No Windows, macOS ou Linux, execute os comandos na pasta do Lume.
+Para usar a versão pronta, entre no GitHub e abra uma [execução bem-sucedida da branch main](https://github.com/gbriellma/Lume/actions/workflows/checks.yml?query=branch%3Amain). Na seção **Artifacts**, baixe **Lume-runtime**. Extraia o arquivo e execute `npm ci` e `npm start` na pasta que contém `package.json`.
+
+Para compilar a partir do código-fonte no Windows, macOS ou Linux, execute os comandos na pasta do Lume.
 
 ~~~sh
 npm ci
@@ -23,7 +25,7 @@ Em uma instalação limpa, a primeira execução cria **projects/** com um proje
 }
 ~~~
 
-O diretório **templates/** reúne exemplos para artigo, ABNT, IEEE, relatório, slides e uma demonstração ilustrada. Ao atualizar o código do Lume, execute novamente **npm ci** e **npm run build**, depois reinicie o servidor. Veja [Privacidade e segurança](../SECURITY.md) antes de compartilhar qualquer arquivo.
+O diretório **templates/** reúne exemplos para artigo, ABNT, IEEE, relatório, slides e uma demonstração ilustrada. Ao atualizar a instalação pelo código-fonte, execute novamente **npm ci** e **npm run build**, depois reinicie o servidor. Veja [Privacidade e segurança](../SECURITY.md) antes de compartilhar qualquer arquivo.
 
 ## Comece aqui
 
@@ -184,7 +186,7 @@ node tests/windows.mjs
 node tests/inline.mjs
 ~~~
 
-Os testes usam pastas temporárias próprias e o Chromium do Playwright. O teste de aprovação de alterações usa uma resposta controlada. A conexão ChatGPT foi verificada separadamente com dados sintéticos.
+Os testes usam pastas temporárias próprias e o Chromium do Playwright. Se necessário, defina `LUME_TEST_BROWSER` com o executável do Chromium e `LUME_TEST_URL` com o endereço do servidor de teste. O teste extra requer ChkTeX, Ghostscript e latexindent. O teste de aprovação de alterações usa uma resposta controlada. A conexão ChatGPT foi verificada separadamente com dados sintéticos.
 
 ## Preparação do repositório
 
