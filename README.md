@@ -86,7 +86,7 @@ npm run build
 npm run check:public
 ```
 
-The publication check scans files in the Git index. Review the staged diff as well, especially when adding examples or screenshots.
+In a fresh clone, use `.git/info/exclude` to keep local projects, settings and build outputs out of Git. Stage only the files you intend to publish. The publication check scans files in the Git index. Review the staged diff as well, especially when adding examples or screenshots.
 
 ## License
 
