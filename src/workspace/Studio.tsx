@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react'
+import React, { lazy, Suspense, useEffect, useState, useRef, useMemo } from 'react'
 import { EditorView } from '@codemirror/view'
 import {
   Play,
@@ -57,10 +57,10 @@ import { Code, Toolbar } from '../editor/Editor'
 import { roots as findRoots, resolveRoot } from '../shared/roots'
 import { Pdf } from '../pdf/Pdf'
 import { Dialogs } from './Dialogs'
-import { ImageView } from '../library/Images'
 import { Assistant } from '../assistant/Assistant'
 import { backup, discard, drafts } from './drafts'
 import { sample } from './constants'
+const ImageView = lazy(() => import('../library/Images').then(({ ImageView }) => ({ default: ImageView })))
 const blank = { files: [], dirs: [], versions: {}, texts: {} }
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
 export function Studio(props: any) {
@@ -1097,7 +1097,9 @@ export function Studio(props: any) {
                   </Btn>
                 </div>
               ) : isImg(active) ? (
-                <ImageView key={active} a={params} />
+                <Suspense fallback={<span>{t('Abrindo imagem…', 'Opening image…')}</span>}>
+                  <ImageView key={active} a={params} />
+                </Suspense>
               ) : isPdf(active) ? (
                 <Pdf key={active} embedded a={params} src={src(active)} />
               ) : (
